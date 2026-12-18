@@ -94,7 +94,7 @@ resource "aws_s3_bucket_replication_configuration" "centralized_logs_replication
   bucket = aws_s3_bucket.centralized_logs.bucket
   role   = var.replication_role_arn
 
-  depends_on = [var.centralized_logs_replica_bucket]
+  depends_on = [var.centralized_logs_replica_bucket, aws_s3_bucket_versioning.logs_bucket]
 
   rule {
     id     = "centralized-logs-crr"
@@ -320,7 +320,7 @@ resource "aws_s3_bucket_replication_configuration" "general_purpose_replication"
   bucket = aws_s3_bucket.general_purpose.bucket
   role   = var.replication_role_arn
 
-  depends_on = [var.general_purpose_replica_bucket]
+  depends_on = [var.general_purpose_replica_bucket, aws_s3_bucket_versioning.general_purpose_versioning]
 
   rule {
     id     = "general-purpose-crr"

@@ -356,3 +356,14 @@ resource "aws_iam_role_policy" "vpc_flow_logs_inline" {
   role   = aws_iam_role.vpc_flow_logs.id
   policy = data.aws_iam_policy_document.vpc_flow_logs_inline_policy.json
 }
+
+# X-Ray write access, required because all three Lambda functions use tracing_config mode = "Active"
+resource "aws_iam_role_policy_attachment" "lambda_xray" {
+  for_each = {
+    ec2_isolate  = aws_iam_role.lambda_ec2_isolate_execution_role.name
+    ec2_autostop = aws_iam_role.lambda_autostop_execution_role.name
+    ip_enrich    = aws_iam_role.lambda_ip_enrich.name
+  }
+  role       = each.value
+  policy_arn = "arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess"
+}
