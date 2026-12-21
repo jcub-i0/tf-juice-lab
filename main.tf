@@ -8,7 +8,7 @@ module "network" {
   lambda_sub_cidr  = var.lambda_sub_cidr
   lambda_sub_az    = var.lambda_sub_az
 }
-#comment
+
 module "compute" {
   source                    = "./modules/compute"
   vpc_id                    = module.network.vpc_id
