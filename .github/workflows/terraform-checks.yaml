@@ -33,8 +33,8 @@ jobs:
       - name: Terraform Validate
         run: terraform validate
 
-      - name: Install tflint
-        run: curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
+      - name: Install TFLint
+        uses: terraform-linters/setup-tflint@v6
 
       - name: Initialize and Run tflint
         run: tflint --init && tflint -f compact
